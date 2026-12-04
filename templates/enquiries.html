@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buildora | Enquiries</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-page">
+<main class="wrap admin-wrap">
+    <a class="brand" href="{{ url_for('home') }}">BUILDORA<span>.</span></a>
+    <h1>Customer enquiries</h1>
+    <p class="admin-warning">Demo admin page — add login protection before publishing this website.</p>
+    {% if enquiries %}
+    <div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Message</th></tr></thead>
+    <tbody>{% for item in enquiries %}<tr><td>{{ item.name }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td><td>{{ item.service }}</td><td>{{ item.message }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>No enquiries yet. Submit the contact form on the homepage to test it.</p>{% endif %}
+    <a class="text-link" href="{{ url_for('home') }}">← Back to website</a>
+</main>
+</body></html>
